@@ -231,9 +231,9 @@ func Server(ctx context.Context, conn net.Conn, config *Config) (*Conn, error) {
 					break // ensure order
 				}
 			}
-			if peerPub2 == nil {
-				break // reject outdated/strange Client Hello that doesn't have X25519MLKEM768 before optional X25519
-			}
+			// A Client Hello without an X25519MLKEM768 key share is accepted too: stock
+			// clients up to Xray 25.3.6 and sing-box 1.13.21 and most uTLS
+			// fingerprints send none.
 			if peerPub == nil {
 				peerPub = peerPub2 // secondary choice: X25519 in X25519MLKEM768
 			}
